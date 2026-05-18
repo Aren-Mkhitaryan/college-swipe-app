@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollegeSwipe — Filters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .filters-wrap { max-width: 640px; width: 100%; }
+
+        .filter-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .filter-section-head {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            font-family: 'Geist', sans-serif;
+        }
+
+        .filter-section-body { padding: 1.25rem; }
+
+        .filter-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .filter-row:last-child { border-bottom: none; }
+
+        .filter-label {
+            font-size: 13px;
+            color: var(--text);
+            font-family: 'Geist', sans-serif;
+            flex-shrink: 0;
+        }
+
+        .filter-sub {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .filter-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        /* slider with value display */
+        .slider-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .slider-val {
+            font-family: 'Instrument Serif', serif;
+            font-size: 18px;
+            color: var(--accent);
+            min-width: 48px;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            appearance: none;
+            flex: 1;
+            height: 2px;
+            background: var(--surface3);
+            border: none;
+            border-radius: 1px;
+            padding: 0;
+            cursor: pointer;
+            outline: none;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px; height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+        }
+
+        /* toggle switch */
+        .toggle {
+            position: relative;
+            width: 40px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+
+        .toggle input { opacity: 0; width: 0; height: 0; }
+
+        .toggle-track {
+            position: absolute;
+            inset: 0;
+            background: var(--surface3);
+            border-radius: 11px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border: 1px solid var(--border);
+        }
+
+        .toggle input:checked + .toggle-track { background: var(--accent); border-color: var(--accent); }
+
+        .toggle-track::after {
+            content: '';
+            position: absolute;
+            left: 3px; top: 3px;
+            width: 14px; height: 14px;
+            background: #fff;
+            border-radius: 50%;
+            transition: transform 0.2s;
+        }
+
+        .toggle input:checked + .toggle-track::after { transform: translateX(18px); }
+
+        /* chips */
+        .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+        .chip {
+            padding: 5px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-pill);
+            font-size: 12px;
+            font-family: 'Geist', sans-serif;
+            cursor: pointer;
+            color: var(--muted);
+            transition: all 0.15s;
+            user-select: none;
+            background: transparent;
+        }
+
+        .chip:hover { border-color: var(--border-focus); color: var(--text); }
+        .chip.on { background: var(--accent-dim); border-color: var(--accent); color: var(--text); }
+
+        /* text input */
+        .filter-input {
+            width: 100%;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 9px 12px;
+            font-family: 'Geist', sans-serif;
+            font-size: 13px;
+            font-weight: 300;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .filter-input:focus { border-color: var(--border-focus); }
+        .filter-input::placeholder { color: var(--muted); }
+
+        select.filter-input {
+            -webkit-appearance: none;
+            appearance: none;
+            cursor: pointer;
+        }
+
+        /* match info bar */
+        .match-bar {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+
+        .match-count {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2rem;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .match-label {
+            font-size: 12px;
+            color: var(--muted);
+            font-family: 'Geist', sans-serif;
+            margin-top: 2px;
+        }
+
+        .match-info { font-size: 12px; color: var(--muted); font-family: 'Geist', sans-serif; max-width: 280px; line-height: 1.5; }
+
+        /* save button */
+        .btn-save {
+            width: 100%;
+            padding: 13px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius);
+            font-family: 'Geist', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s;
+            margin-top: 0.5rem;
+        }
+
+        .btn-save:hover { background: var(--accent-dark); }
+
+        .btn-reset-filters {
+            width: 100%;
+            padding: 11px;
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-family: 'Geist', sans-serif;
+            font-size: 13px;
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s;
+            margin-top: 0.5rem;
+        }
+
+        .btn-reset-filters:hover { border-color: var(--border-focus); color: var(--text); }
+
+        .flash-success {
+            font-size: 13px;
+            color: var(--success);
+            padding: 10px 14px;
+            background: var(--success-dim);
+            border: 1px solid rgba(58,206,168,0.2);
+            border-radius: var(--radius);
+            margin-bottom: 1rem;
+            font-family: 'Geist', sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand-mark">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                <path d="M8 14S2 10.5 2 6a6 6 0 0112 0c0 4.5-6 8-6 8z" fill="white"/>
+            </svg>
+        </div>
+        <span class="navbar-title">CollegeSwipe</span>
+    </nav>
+
+    <div class="main-layout">
+        <div class="sidebar">
+            <span class="sidebar-label">Menu</span>
+            <a href="/" class="sidebar-link"><span class="sidebar-icon">🏠</span> Swipe</a>
+            <a href="/liked" class="sidebar-link"><span class="sidebar-icon">♥</span> Liked</a>
+            <a href="/disliked" class="sidebar-link"><span class="sidebar-icon">✕</span> Skipped</a>
+
+            <span class="sidebar-label">You</span>
+            <a href="/profile" class="sidebar-link"><span class="sidebar-icon">👤</span> Profile</a>
+            <a href="/logout" class="sidebar-link"><span class="sidebar-icon">🔑</span> Log out</a>
+
+            <span class="sidebar-label">Customize</span>
+            <a href="/filters" class="sidebar-link active"><span class="sidebar-icon">🎚</span> Filters</a>
+
+        </div>
+
+        <div class="content-area-list">
+            <div class="filters-wrap">
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% for cat, msg in messages %}
+                        <div class="flash-{{ cat }}">{{ msg }}</div>
+                    {% endfor %}
+                {% endwith %}
+
+                <h1 class="section-title">Filters</h1>
+
+                <!-- Match count bar -->
+                <div class="match-bar">
+                    <div>
+                        <div class="match-count" id="match-count">—</div>
+                        <div class="match-label">colleges matched</div>
+                    </div>
+                    <div class="match-info">
+                        Your first 500 matches will show in your swipe queue. After those, you'll be offered the remaining schools.
+                    </div>
+                </div>
+
+                <form method="POST" action="/filters" id="filter-form">
+
+                    <!-- ── Academics ── -->
+                    <div class="filter-section">
+                        <div class="filter-section-head">Academics</div>
+                        <div class="filter-section-body">
+
+                            <div class="filter-row">
+                                <div>
+                                    <div class="filter-label">Minimum GPA</div>
+                                    <div class="filter-sub">Show schools where avg GPA ≥ your min</div>
+                                </div>
+                                <div class="slider-wrap" style="max-width:220px">
+                                    <input type="range" name="min_gpa" id="min_gpa"
+                                           min="2.0" max="4.5" step="0.05"
+                                           value="{{ filters.min_gpa or 2.0 }}"
+                                           oninput="updateVal('min_gpa_val', this.value, 2)"/>
+                                    <div class="slider-val" id="min_gpa_val">{{ filters.min_gpa or '2.00' }}</div>
+                                </div>
+                            </div>
+
+                            <div class="filter-row">
+                                <div>
+                                    <div class="filter-label">Maximum GPA</div>
+                                    <div class="filter-sub">Hide schools above your reach</div>
+                                </div>
+                                <div class="slider-wrap" style="max-width:220px">
+                                    <input type="range" name="max_gpa" id="max_gpa"
+                                           min="2.0" max="4.5" step="0.05"
+                                           value="{{ filters.max_gpa or 4.5 }}"
+                                           oninput="updateVal('max_gpa_val', this.value, 2)"/>
+                                    <div class="slider-val" id="max_gpa_val">{{ filters.max_gpa or '4.50' }}</div>
+                                </div>
+                            </div>
+
+                            <div class="filter-row">
+                                <div>
+                                    <div class="filter-label">Minimum SAT</div>
+                                    <div class="filter-sub">Combined score out of 1600</div>
+                                </div>
+                                <div class="slider-wrap" style="max-width:220px">
+                                    <input type="range" name="min_sat" id="min_sat"
+                                           min="800" max="1600" step="10"
+                                           value="{{ filters.min_sat or 800 }}"
+                                           oninput="updateVal('min_sat_val', this.value, 0)"/>
+                                    <div class="slider-val" id="min_sat_val">{{ filters.min_sat or '800' }}</div>
+                                </div>
+                            </div>
+
+                            <div class="filter-row">
+                                <div>
+                                    <div class="filter-label">Minimum ACT</div>
+                                    <div class="filter-sub">Composite score out of 36</div>
+                                </div>
+                                <div class="slider-wrap" style="max-width:220px">
+                                    <input type="range" name="min_act" id="min_act"
+                                           min="1" max="36" step="1"
+                                           value="{{ filters.min_act or 1 }}"
+                                           oninput="updateVal('min_act_val', this.value, 0)"/>
+                                    <div class="slider-val" id="min_act_val">{{ filters.min_act or '1' }}</div>
+                                </div>
+                            </div>
+
+                            <div class="filter-row">
+                                <div>
+                                    <div class="filter-label">Max acceptance rate</div>
+                                    <div class="filter-sub">Filter out schools that are too easy or hard</div>
+                                </div>
+                                <div class="slider-wrap" style="max-width:220px">
+                                    <input type="range" name="max_acceptance" id="max_acceptance"
+                                           min="1" max="100" step="1"
+                                           value="{{ filters.max_acceptance or 100 }}"
+                                           oninput="updateVal('max_acceptance_val', this.value, 0, '%')"/>
+                                    <div class="slider-val" id="max_acceptance_val">{{ filters.max_acceptance or '100' }}%</div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- ── Intended Major ── -->
+                    <div class="filter-section">
+                        <div class="filter-section-head">Intended Major</div>
+                        <div class="filter-section-body">
+                            <div class="filter-row" style="flex-direction:column; align-items:flex-start; gap:10px;">
+                                <div class="filter-label">Keywords in your major</div>
+                                <input type="text" name="major_keyword" class="filter-input"
+                                       placeholder="e.g. Computer Science, Business, Biology"
+                                       value="{{ filters.major_keyword or '' }}"/>
+                                <div class="filter-sub">Schools will be ranked higher if they're known for your major. Separate multiple with commas.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── Extracurriculars ── -->
+                    <div class="filter-section">
+                        <div class="filter-section-head">Extracurriculars & Profile Boost</div>
+                        <div class="filter-section-body">
+                            <div class="filter-row" style="flex-direction:column; align-items:flex-start; gap:10px; border:none;">
+                                <div class="filter-label">Your activities</div>
+                                <div class="filter-sub" style="margin-bottom:6px;">Schools will be ranked higher based on your EC profile strength.</div>
+                                <div class="chips" id="ec-chips">
+                                    {% set selected_ecs = filters.ecs.split(',') if filters.ecs else [] %}
+                                    {% for ec in ['Varsity sport','Club sport','Student gov.','NHS','Debate',
+                                                  'Orchestra / Band','Theater','Research','Internship',
+                                                  'Volunteering','Model UN','Science Olympiad','DECA / FBLA',
+                                                  'Robotics','Journalism','Art / Design','Part-time job'] %}
+                                    <span class="chip {% if ec in selected_ecs %}on{% endif %}"
+                                          onclick="toggleChip(this)">{{ ec }}</span>
+                                    {% endfor %}
+                                </div>
+                                <input type="hidden" name="ecs" id="ecs-hidden" value="{{ filters.ecs or '' }}"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── Location & Size ── -->
+                    <div class="filter-section">
+                        <div class="filter-section-head">Location & Size</div>
+                        <div class="filter-section-body">
+
+                            <div class="filter-row">
+                                <div class="filter-label">Region</div>
+                                <select name="location" class="filter-input" style="max-width:200px">
+                                    <option value="">Any</option>
+                                    {% for loc in ['Northeast','Southeast','Midwest','Southwest','West Coast'] %}
+                                    <option {% if filters.location == loc %}selected{% endif %}>{{ loc }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="filter-row">
+                                <div class="filter-label">School size</div>
+                                <select name="size" class="filter-input" style="max-width:200px">
+                                    <option value="">Any</option>
+                                    {% for s in ['Small (<5k)','Medium (5-15k)','Large (15k+)'] %}
+                                    <option {% if filters.size == s %}selected{% endif %}>{{ s }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="filter-row">
+                                <div class="filter-label">Max tuition / yr</div>
+                                <div class="slider-wrap" style="max-width:220px">
+                                    <input type="range" name="max_tuition" id="max_tuition"
+                                           min="5000" max="80000" step="1000"
+                                           value="{{ filters.max_tuition or 80000 }}"
+                                           oninput="updateTuition(this.value)"/>
+                                    <div class="slider-val" id="max_tuition_val" style="min-width:60px; font-size:14px;">
+                                        ${{ '{:,}'.format(filters.max_tuition|int if filters.max_tuition else 80000) }}
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- ── Options ── -->
+                    <div class="filter-section">
+                        <div class="filter-section-head">Options</div>
+                        <div class="filter-section-body">
+
+                            <div class="filter-row">
+                                <div>
+                                    <div class="filter-label">Use my profile stats automatically</div>
+                                    <div class="filter-sub">Pre-fill filters from your GPA, scores and ECs</div>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox" name="use_profile" value="1"
+                                           {% if filters.use_profile %}checked{% endif %}
+                                           onchange="applyProfile(this.checked)"/>
+                                    <div class="toggle-track"></div>
+                                </label>
+                            </div>
+
+                            <div class="filter-row">
+                                <div>
+                                    <div class="filter-label">Show only schools with test data</div>
+                                    <div class="filter-sub">Hide schools missing SAT/ACT info</div>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox" name="require_test_data" value="1"
+                                           {% if filters.require_test_data %}checked{% endif %}/>
+                                    <div class="toggle-track"></div>
+                                </label>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-save" onclick="syncECs()">Apply filters & reset swipe queue</button>
+                    <button type="button" class="btn-reset-filters" onclick="resetFilters()">Reset all filters</button>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Profile data from Flask
+        const profileData = {
+            gpa:   "{{ user.gpa or '' }}",
+            act:   "{{ user.act or '' }}",
+            sat:   "{{ user.sat or '' }}",
+            ecs:   "{{ user.ecs or '' }}",
+            major: "{{ user.major or '' }}",
+        };
+
+        function updateVal(id, val, decimals, suffix='') {
+            document.getElementById(id).textContent = parseFloat(val).toFixed(decimals) + suffix;
+        }
+
+        function updateTuition(val) {
+            document.getElementById('max_tuition_val').textContent =
+                '$' + parseInt(val).toLocaleString();
+        }
+
+        function toggleChip(el) { el.classList.toggle('on'); }
+
+        function syncECs() {
+            const selected = [...document.querySelectorAll('#ec-chips .chip.on')]
+                .map(c => c.textContent.trim()).join(',');
+            document.getElementById('ecs-hidden').value = selected;
+        }
+
+        function applyProfile(checked) {
+            if (!checked) return;
+
+            // GPA
+            if (profileData.gpa) {
+                const gpa = parseFloat(profileData.gpa);
+                const minG = Math.max(2.0, gpa - 0.5);
+                const maxG = Math.min(4.5, gpa + 0.3);
+                document.getElementById('min_gpa').value = minG;
+                document.getElementById('max_gpa').value = maxG;
+                updateVal('min_gpa_val', minG, 2);
+                updateVal('max_gpa_val', maxG, 2);
+            }
+
+            // SAT
+            if (profileData.sat) {
+                const sat = parseInt(profileData.sat);
+                const minSat = Math.max(800, sat - 150);
+                document.getElementById('min_sat').value = minSat;
+                updateVal('min_sat_val', minSat, 0);
+            }
+
+            // ACT
+            if (profileData.act) {
+                const act = parseInt(profileData.act);
+                const minAct = Math.max(1, act - 4);
+                document.getElementById('min_act').value = minAct;
+                updateVal('min_act_val', minAct, 0);
+            }
+
+            // Major
+            if (profileData.major) {
+                document.querySelector('[name=major_keyword]').value = profileData.major;
+            }
+
+            // ECs — turn on matching chips
+            if (profileData.ecs) {
+                const myEcs = profileData.ecs.split(',').map(e => e.trim());
+                document.querySelectorAll('#ec-chips .chip').forEach(chip => {
+                    if (myEcs.includes(chip.textContent.trim())) {
+                        chip.classList.add('on');
+                    }
+                });
+            }
+        }
+
+        function resetFilters() {
+            document.getElementById('min_gpa').value = 2.0;
+            document.getElementById('max_gpa').value = 4.5;
+            document.getElementById('min_sat').value = 800;
+            document.getElementById('min_act').value = 1;
+            document.getElementById('max_acceptance').value = 100;
+            document.getElementById('max_tuition').value = 80000;
+            updateVal('min_gpa_val', 2.0, 2);
+            updateVal('max_gpa_val', 4.5, 2);
+            updateVal('min_sat_val', 800, 0);
+            updateVal('min_act_val', 1, 0);
+            updateVal('max_acceptance_val', 100, 0, '%');
+            updateTuition(80000);
+            document.querySelector('[name=major_keyword]').value = '';
+            document.querySelector('[name=location]').value = '';
+            document.querySelector('[name=size]').value = '';
+            document.querySelectorAll('#ec-chips .chip').forEach(c => c.classList.remove('on'));
+            document.getElementById('ecs-hidden').value = '';
+        }
+
+        // Auto-apply profile on load if toggle is on
+        window.addEventListener('DOMContentLoaded', () => {
+            const toggle = document.querySelector('[name=use_profile]');
+            if (toggle && toggle.checked) applyProfile(true);
+        });
+    </script>
+
+</body>
+</html>

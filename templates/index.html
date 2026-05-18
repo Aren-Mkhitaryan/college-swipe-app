@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollegeSwipe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        /* ── Image carousel ── */
+        .carousel {
+            position: relative;
+            height: 220px;
+            background: var(--surface2);
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .carousel-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .carousel-img.active { opacity: 1; }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.55);
+            border: 1px solid rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.15s;
+            user-select: none;
+            text-decoration: none;
+        }
+
+        .carousel-arrow:hover { background: rgba(0,0,0,0.8); }
+        .carousel-arrow.left  { left: 10px; }
+        .carousel-arrow.right { right: 10px; }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 5px;
+            z-index: 10;
+        }
+
+        .carousel-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.35);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .carousel-dot.active { background: #fff; }
+
+        /* ── Logo in top bar ── */
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+            object-fit: contain;
+            padding: 4px;
+        }
+
+        /* ── Done state ── */
+        .done-card {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .done-card h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .done-card p {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-reset {
+            display: inline-block;
+            padding: 10px 24px;
+            background: var(--accent);
+            color: #fff;
+            border-radius: 8px;
+            font-family: 'Geist', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.15s;
+        }
+
+        .btn-reset:hover { background: var(--accent-dark); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand-mark">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                <path d="M8 14S2 10.5 2 6a6 6 0 0112 0c0 4.5-6 8-6 8z" fill="white"/>
+            </svg>
+        </div>
+        <span class="navbar-title">CollegeSwipe</span>
+    </nav>
+
+    <div class="main-layout">
+        <div class="sidebar">
+            <span class="sidebar-label">Menu</span>
+            <a href="/" class="sidebar-link active"><span class="sidebar-icon">🏠</span> Swipe</a>
+            <a href="/liked" class="sidebar-link"><span class="sidebar-icon">♥</span> Liked</a>
+            <a href="/disliked" class="sidebar-link"><span class="sidebar-icon">✕</span> Skipped</a>
+
+            <span class="sidebar-label">You</span>
+            <a href="/profile" class="sidebar-link"><span class="sidebar-icon">👤</span> Profile</a>
+            <a href="/logout" class="sidebar-link"><span class="sidebar-icon">🔑</span> Log out</a>
+
+            <span class="sidebar-label">Customize</span>
+            <a href="/filters" class="sidebar-link"><span class="sidebar-icon">🎚</span> Filters</a>
+        </div>
+
+        <div class="content-area">
+
+            {% if done %}
+            <div class="phone-card">
+                <div class="done-card">
+                    <h2>You've seen them all!</h2>
+                    <p>You've swiped through every college. Check your liked list or reset to start over.</p>
+                    <a href="/liked" class="btn-reset">View liked colleges →</a>
+                </div>
+            </div>
+
+            {% elif prompt_phase2 %}
+            <div class="phone-card">
+                <div class="done-card">
+                    <h2>You've seen your top 500!</h2>
+                    <p>There are <strong style="color:var(--text)">{{ phase2_count }}</strong> more colleges that didn't make your initial queue. Want to keep swiping through them?</p>
+                    <a href="/load-more" class="btn-reset" style="margin-bottom:10px;display:block">See remaining colleges →</a>
+                    <a href="/liked" class="btn-reset" style="background:var(--surface2);color:var(--muted);border:1px solid var(--border)">View my liked colleges</a>
+                </div>
+            </div>
+
+            {% elif college %}
+            <div class="phone-card">
+
+                <!-- Top bar with logo -->
+                <div class="top-bar">
+                    {% if college.logo_url %}
+                        <img src="{{ college.logo_url }}" alt="{{ college.name }} logo" class="logo-img"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
+                        <div class="logo-circle" style="display:none"></div>
+                    {% else %}
+                        <div class="logo-circle"></div>
+                    {% endif %}
+                    <div>
+                        <h1 class="college-name">{{ college.name }}</h1>
+                        <p class="college-location">{{ college.location }}</p>
+                    </div>
+                </div>
+
+                <!-- Image carousel -->
+                <div class="carousel" id="carousel">
+                    {% set imgs = [college.img1, college.img2, college.img3, college.img4] %}
+                    {% for img in imgs %}
+                        {% if img %}
+                        <img src="{{ img }}"
+                             alt="{{ college.name }} campus"
+                             class="carousel-img {% if loop.first %}active{% endif %}"
+                             onerror="this.style.display='none'"/>
+                        {% endif %}
+                    {% endfor %}
+
+                    <span class="carousel-arrow left" onclick="moveCarousel(-1)">←</span>
+                    <span class="carousel-arrow right" onclick="moveCarousel(1)">→</span>
+
+                    <div class="carousel-dots" id="dots">
+                        {% for img in imgs %}
+                            {% if img %}
+                            <div class="carousel-dot {% if loop.first %}active{% endif %}"
+                                 onclick='goToSlide({{ loop.index0 }})'></div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Info -->
+                <div class="middle-info">
+                    <ul class="info-list">
+                        <li>📍 {{ college.location }}</li>
+                        <li>💰 ${{ college.tuition }} / year tuition</li>
+                        <li>📊 {{ college.acceptance_rate }}% acceptance rate</li>
+                        <li>📝 {{ college.avg_act_sat }}</li>
+                        <li>⭐ Avg GPA: {{ college.avg_gpa }}</li>
+                        <li>📄 {{ college.description }}</li>
+                    </ul>
+                </div>
+
+                <p class="counter">{{ i + 1 }} of {{ colleges|length }} colleges</p>
+
+                <div class="btn-row">
+                    <a href="/dislike" class="btn-dislike">✕</a>
+                    <a href="/previous" class="btn-prev">←</a>
+                    <a href="/next" class="btn-next">→</a>
+                    <a href="/like" class="btn-like">♥</a>
+                </div>
+
+            </div>
+            {% else %}
+                <p class="empty-message">No colleges found. Check your data/colleges.csv file.</p>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <script>
+        const imgs = document.querySelectorAll('.carousel-img');
+        const dots = document.querySelectorAll('.carousel-dot');
+        let current = 0;
+
+        function goToSlide(n) {
+            imgs[current].classList.remove('active');
+            dots[current]?.classList.remove('active');
+            current = (n + imgs.length) % imgs.length;
+            imgs[current].classList.add('active');
+            dots[current]?.classList.add('active');
+        }
+
+        function moveCarousel(dir) { goToSlide(current + dir); }
+    </script>
+
+</body>
+</html>

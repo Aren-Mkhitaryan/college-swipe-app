@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollegeSwipe — Log In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #0a0a0a;
+            --surface: #111111;
+            --surface2: #1a1a1a;
+            --border: rgba(255,255,255,0.08);
+            --border-focus: rgba(255,255,255,0.25);
+            --text: #f0f0f0;
+            --muted: #666;
+            --accent: #e8533a;
+            --accent-dim: rgba(232,83,58,0.15);
+            --error: #e8533a;
+        }
+
+        html, body { height: 100%; background: var(--bg); color: var(--text); font-family: 'Geist', sans-serif; font-weight: 300; }
+
+        body { display: flex; min-height: 100vh; }
+
+        .left-panel {
+            width: 42%;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            bottom: -120px;
+            left: -80px;
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, rgba(232,83,58,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .brand { display: flex; align-items: center; gap: 10px; }
+
+        .brand-mark {
+            width: 32px; height: 32px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .brand-name { font-family: 'Instrument Serif', serif; font-size: 18px; letter-spacing: -0.3px; }
+
+        .left-content { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 3rem 0; }
+
+        .left-headline {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            line-height: 1.15;
+            letter-spacing: -0.5px;
+            margin-bottom: 1.25rem;
+        }
+
+        .left-headline em { font-style: italic; color: var(--accent); }
+
+        .left-sub { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 280px; }
+
+        .left-footer { font-size: 12px; color: var(--muted); }
+
+        .right-panel {
+            flex: 1;
+            display: flex; align-items: center; justify-content: center;
+            padding: 3rem 2rem;
+        }
+
+        .form-container { width: 100%; max-width: 380px; }
+
+        .form-header { margin-bottom: 2.5rem; }
+
+        .form-title { font-family: 'Instrument Serif', serif; font-size: 26px; letter-spacing: -0.3px; margin-bottom: 6px; }
+
+        .form-sub { font-size: 13px; color: var(--muted); }
+        .form-sub a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--border); transition: border-color 0.2s; }
+        .form-sub a:hover { border-color: var(--text); }
+
+        .field { margin-bottom: 1.1rem; }
+
+        .field label { display: block; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+
+        .field input {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-family: 'Geist', sans-serif;
+            font-size: 14px;
+            font-weight: 300;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .field input::placeholder { color: var(--muted); }
+        .field input:focus { border-color: var(--border-focus); background: var(--surface2); }
+        .field input.error { border-color: var(--error); }
+
+        .field-error { font-size: 11px; color: var(--error); margin-top: 5px; display: none; }
+
+        .forgot { display: flex; justify-content: flex-end; margin-top: -4px; margin-bottom: 1.1rem; }
+        .forgot a { font-size: 12px; color: var(--muted); text-decoration: none; }
+        .forgot a:hover { color: var(--text); }
+
+        .btn-primary {
+            width: 100%; padding: 13px;
+            background: var(--accent); color: #fff;
+            border: none; border-radius: 8px;
+            font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 500;
+            cursor: pointer; letter-spacing: 0.01em;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        .btn-primary:hover { opacity: 0.88; }
+        .btn-primary:active { transform: scale(0.99); }
+
+        .flash { font-size: 13px; color: var(--error); margin-bottom: 1rem; padding: 10px 14px; background: var(--accent-dim); border: 1px solid rgba(232,83,58,0.2); border-radius: 8px; }
+
+        .divider { display: flex; align-items: center; gap: 12px; margin: 1.5rem 0; }
+        .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+        .divider span { font-size: 12px; color: var(--muted); }
+
+        .signup-cta {
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .signup-cta a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--border); transition: border-color 0.2s; }
+        .signup-cta a:hover { border-color: var(--text); }
+
+        @media (max-width: 700px) {
+            .left-panel { display: none; }
+            .right-panel { padding: 2rem 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="left-panel">
+    <div class="brand">
+        <div class="brand-mark">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 14S2 10.5 2 6a6 6 0 0112 0c0 4.5-6 8-6 8z" fill="white"/>
+            </svg>
+        </div>
+        <span class="brand-name">CollegeSwipe</span>
+    </div>
+
+    <div class="left-content">
+        <h2 class="left-headline">Welcome <em>back.</em></h2>
+        <p class="left-sub">Your college matches are waiting. Log in to keep swiping.</p>
+    </div>
+
+    <div class="left-footer">© 2025 CollegeSwipe</div>
+</div>
+
+<div class="right-panel">
+    <div class="form-container">
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for msg in messages %}
+                    <div class="flash">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="form-header">
+            <div class="form-title">Log in</div>
+            <div class="form-sub">New here? <a href="/signup">Create an account</a></div>
+        </div>
+
+        <form method="POST" action="/login">
+            <div class="field">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="your_handle" autocomplete="username" required/>
+            </div>
+            <div class="field">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="••••••••" autocomplete="current-password" required/>
+            </div>
+            <div class="forgot"><a href="/forgot-password">Forgot password?</a></div>
+            <button type="submit" class="btn-primary">Log in</button>
+        </form>
+
+        <div class="divider"><span>or</span></div>
+        <div class="signup-cta">Don't have an account? <a href="/signup">Sign up free</a></div>
+
+    </div>
+</div>
+
+</body>
+</html>

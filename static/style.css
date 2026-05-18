@@ -1,0 +1,432 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&display=swap');
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Variables ── */
+:root {
+    --bg:           #0a0a0a;
+    --surface:      #111111;
+    --surface2:     #1a1a1a;
+    --surface3:     #222222;
+    --border:       rgba(255,255,255,0.08);
+    --border-hover: rgba(255,255,255,0.15);
+    --border-focus: rgba(255,255,255,0.25);
+    --text:         #f0f0f0;
+    --muted:        #666666;
+    --muted2:       #444444;
+    --accent:       #e8533a;
+    --accent-dim:   rgba(232,83,58,0.15);
+    --accent-dark:  #c43e28;
+    --success:      #3acea8;
+    --success-dim:  rgba(58,206,168,0.15);
+    --warning:      #f0b429;
+    --error:        #e8533a;
+    --radius-sm:    6px;
+    --radius:       10px;
+    --radius-lg:    14px;
+    --radius-pill:  100px;
+}
+
+/* ── Base ── */
+html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Geist', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ── Typography ── */
+h1, h2, h3 {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    letter-spacing: -0.3px;
+    color: var(--text);
+}
+
+h1 { font-size: 2rem; line-height: 1.15; }
+h2 { font-size: 1.5rem; line-height: 1.2; }
+h3 { font-size: 1.1rem; }
+
+/* ── Navbar ── */
+.navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 56px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 1.5rem;
+    z-index: 100;
+    gap: 12px;
+}
+
+.navbar-brand-mark {
+    width: 28px;
+    height: 28px;
+    background: var(--accent);
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.navbar-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 17px;
+    letter-spacing: -0.2px;
+    color: var(--text);
+}
+
+/* ── Layout ── */
+.main-layout {
+    display: flex;
+    min-height: 100vh;
+    padding-top: 56px;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+    width: 200px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 1.25rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    position: fixed;
+    top: 56px;
+    bottom: 0;
+    left: 0;
+    overflow-y: auto;
+}
+
+.sidebar-label {
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted2);
+    padding: 1rem 1rem 0.35rem;
+    font-family: 'Geist', sans-serif;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 1rem;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    font-family: 'Geist', sans-serif;
+    transition: background 0.15s, color 0.15s;
+    border-left: 2px solid transparent;
+}
+
+.sidebar-link:hover {
+    background: var(--surface2);
+    color: var(--text);
+}
+
+.sidebar-link.active {
+    color: var(--text);
+    background: var(--surface2);
+    border-left-color: var(--accent);
+}
+
+.sidebar-icon {
+    font-size: 13px;
+    width: 16px;
+    text-align: center;
+}
+
+/* ── Content areas ── */
+.content-area {
+    flex: 1;
+    margin-left: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 56px);
+    padding: 2rem;
+    background: var(--bg);
+}
+
+.content-area-list {
+    flex: 1;
+    margin-left: 200px;
+    padding: 2.5rem 2rem;
+    min-height: calc(100vh - 56px);
+    background: var(--bg);
+}
+
+/* ── Swipe card ── */
+.phone-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 400px;
+    overflow: hidden;
+}
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.logo-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.college-name {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--text);
+    margin: 0;
+    line-height: 1.2;
+}
+
+.college-location {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+    font-family: 'Geist', sans-serif;
+}
+
+/* ── Image container ── */
+.image-container {
+    position: relative;
+    height: 200px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.75rem;
+}
+
+.image-arrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.55);
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    font-size: 14px;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: background 0.15s;
+    line-height: 1;
+    z-index: 2;
+}
+
+.image-arrow:hover { background: rgba(0,0,0,0.8); }
+
+/* ── Info list ── */
+.middle-info {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.info-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.info-list li {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'Geist', sans-serif;
+    font-weight: 300;
+    line-height: 1.5;
+}
+
+/* ── Counter ── */
+.counter {
+    font-size: 10px;
+    color: var(--muted2);
+    text-align: center;
+    padding: 0.6rem 1.25rem 0;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-family: 'Geist', sans-serif;
+    background: var(--surface);
+}
+
+/* ── Action buttons ── */
+.btn-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0.85rem 1.25rem 1.1rem;
+    background: var(--surface);
+}
+
+.btn-dislike,
+.btn-like,
+.btn-prev,
+.btn-next {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    transition: transform 0.15s, background 0.15s, border-color 0.15s;
+    cursor: pointer;
+    text-decoration: none;
+    line-height: 1;
+}
+
+.btn-dislike {
+    width: 52px;
+    height: 52px;
+    background: var(--surface2);
+    color: var(--error);
+    font-size: 18px;
+}
+
+.btn-like {
+    width: 60px;
+    height: 60px;
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    font-size: 20px;
+}
+
+.btn-prev,
+.btn-next {
+    width: 40px;
+    height: 40px;
+    background: var(--surface2);
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.btn-dislike:hover { background: var(--accent-dim); border-color: var(--error); transform: scale(1.07); }
+.btn-like:hover    { background: var(--accent-dark); transform: scale(1.07); }
+.btn-prev:hover,
+.btn-next:hover    { background: var(--surface3); color: var(--text); transform: scale(1.05); }
+
+/* ── Liked / Disliked grid ── */
+.section-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+}
+
+.liked-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+}
+
+.liked-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    transition: border-color 0.2s;
+}
+
+.liked-card:hover { border-color: var(--border-hover); }
+
+.liked-card-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.liked-card-links {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.btn-link {
+    flex: 1;
+    text-align: center;
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 500;
+    font-family: 'Geist', sans-serif;
+    transition: background 0.15s, color 0.15s;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: transparent;
+}
+
+.btn-link:hover { background: var(--surface2); color: var(--text); border-color: var(--border-hover); }
+
+.btn-link:first-child {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+}
+
+.btn-link:first-child:hover { background: var(--accent-dark); }
+
+/* ── Flash messages ── */
+.flash {
+    font-size: 13px;
+    color: var(--error);
+    padding: 10px 14px;
+    background: var(--accent-dim);
+    border: 1px solid rgba(232,83,58,0.2);
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+    font-family: 'Geist', sans-serif;
+}
+
+/* ── Empty states ── */
+.empty-message {
+    font-size: 14px;
+    color: var(--muted);
+    text-align: center;
+    padding: 4rem 2rem;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-lg);
+    font-family: 'Geist', sans-serif;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .sidebar { display: none; }
+    .content-area,
+    .content-area-list { margin-left: 0; }
+    .liked-grid { grid-template-columns: 1fr; }
+    .navbar { padding: 0 1rem; }
+}

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollegeSwipe — Sign Up</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #0a0a0a;
+            --surface: #111111;
+            --surface2: #1a1a1a;
+            --border: rgba(255,255,255,0.08);
+            --border-focus: rgba(255,255,255,0.25);
+            --text: #f0f0f0;
+            --muted: #666;
+            --accent: #e8533a;
+            --accent-dim: rgba(232,83,58,0.15);
+            --accent-dark: #c43e28;
+            --success: #3acea8;
+            --error: #e8533a;
+            --radius: 8px;
+        }
+
+        html, body {
+            min-height: 100%;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Geist', sans-serif;
+            font-weight: 300;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ── Left panel ── */
+        .left-panel {
+            width: 42%;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            bottom: -120px;
+            left: -80px;
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, rgba(232,83,58,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .brand { display: flex; align-items: center; gap: 10px; }
+
+        .brand-mark {
+            width: 32px; height: 32px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .brand-name {
+            font-family: 'Instrument Serif', serif;
+            font-size: 18px;
+        }
+
+        .left-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 3rem 0;
+        }
+
+        .left-headline {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            line-height: 1.15;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.5px;
+        }
+
+        .left-headline em { font-style: italic; color: var(--accent); }
+
+        .left-sub { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 300px; }
+
+        .college-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: 10px 16px;
+            font-size: 13px;
+            width: fit-content;
+            margin-top: 12px;
+        }
+
+        .pill-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+        .pill-dot.green { background: var(--success); }
+        .pill-dot.amber { background: #f0b429; }
+        .pill-dot.red   { background: var(--accent); }
+        .pill-name { font-weight: 400; }
+        .pill-match { font-size: 11px; color: var(--muted); margin-left: auto; padding-left: 10px; }
+
+        .left-footer { font-size: 12px; color: var(--muted); }
+
+        /* ── Right panel ── */
+        .right-panel {
+            flex: 1;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 3rem 2rem;
+            overflow-y: auto;
+        }
+
+        .form-container { width: 100%; max-width: 420px; }
+
+        .form-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 26px;
+            letter-spacing: -0.3px;
+            margin-bottom: 6px;
+        }
+
+        .form-sub { font-size: 13px; color: var(--muted); margin-bottom: 2rem; }
+        .form-sub a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--border); }
+        .form-sub a:hover { border-color: var(--text); }
+
+        .section-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            margin: 1.5rem 0 1rem;
+            display: block;
+        }
+
+        .section-label:first-of-type { margin-top: 0; }
+
+        .field { margin-bottom: 1rem; }
+
+        .field label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--muted);
+            margin-bottom: 7px;
+        }
+
+        .field input, .field select {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 11px 14px;
+            font-family: 'Geist', sans-serif;
+            font-size: 14px;
+            font-weight: 300;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.2s, background 0.2s;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .field input::placeholder { color: var(--muted); }
+        .field input:focus, .field select:focus {
+            border-color: var(--border-focus);
+            background: var(--surface2);
+        }
+
+        .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+        /* GPA slider */
+        .gpa-row { display: flex; align-items: center; gap: 12px; }
+
+        .gpa-num {
+            font-family: 'Instrument Serif', serif;
+            font-size: 22px;
+            color: var(--accent);
+            min-width: 40px;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            appearance: none;
+            flex: 1;
+            height: 2px;
+            background: var(--surface2);
+            border: none;
+            border-radius: 1px;
+            padding: 0;
+            cursor: pointer;
+            outline: none;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px; height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+        }
+
+        /* EC chips */
+        .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+        .chip {
+            padding: 5px 12px;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 12px;
+            cursor: pointer;
+            color: var(--muted);
+            transition: all 0.15s;
+            user-select: none;
+            background: transparent;
+        }
+
+        .chip:hover { border-color: var(--border-focus); color: var(--text); }
+        .chip.on { background: var(--accent-dim); border-color: var(--accent); color: var(--text); }
+
+        /* password strength */
+        .strength-bar { display: flex; gap: 4px; margin-top: 8px; }
+        .strength-seg { height: 2px; flex: 1; border-radius: 1px; background: var(--surface2); transition: background 0.3s; }
+        .strength-label { font-size: 11px; color: var(--muted); margin-top: 5px; }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius);
+            font-family: 'Geist', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: background 0.15s;
+        }
+
+        .btn:hover { background: var(--accent-dark); }
+
+        .flash {
+            font-size: 13px;
+            color: var(--error);
+            padding: 10px 14px;
+            background: var(--accent-dim);
+            border: 1px solid rgba(232,83,58,0.2);
+            border-radius: var(--radius);
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 700px) {
+            .left-panel { display: none; }
+            .right-panel { padding: 2rem 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="left-panel">
+    <div class="brand">
+        <div class="brand-mark">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 14S2 10.5 2 6a6 6 0 0112 0c0 4.5-6 8-6 8z" fill="white"/>
+            </svg>
+        </div>
+        <span class="brand-name">CollegeSwipe</span>
+    </div>
+
+    <div class="left-content">
+        <h2 class="left-headline">Find your <em>perfect</em> college match.</h2>
+        <p class="left-sub">Enter your stats once. We line up colleges that fit. Swipe right on your future.</p>
+        <div style="margin-top:2rem;">
+            <div class="college-pill"><span class="pill-dot green"></span><span class="pill-name">MIT</span><span class="pill-match">94% match</span></div>
+            <div class="college-pill"><span class="pill-dot amber"></span><span class="pill-name">University of Michigan</span><span class="pill-match">81% match</span></div>
+            <div class="college-pill"><span class="pill-dot red"></span><span class="pill-name">UCLA</span><span class="pill-match">73% match</span></div>
+        </div>
+    </div>
+
+    <div class="left-footer">© 2025 CollegeSwipe</div>
+</div>
+
+<div class="right-panel">
+    <div class="form-container">
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for msg in messages %}
+                    <div class="flash">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="form-title">Create your account</div>
+        <div class="form-sub">Already have one? <a href="/login">Log in</a></div>
+
+        <form method="POST" action="/signup">
+
+            <span class="section-label">Account</span>
+
+            <div class="field">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="your_handle" required autocomplete="off"/>
+            </div>
+            <div class="field">
+                <label>Phone number</label>
+                <input type="tel" name="phone" placeholder="(555) 867-5309" required/>
+            </div>
+            <div class="field">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="••••••••" minlength="8" required
+                       oninput="checkStrength(this.value)"/>
+                <div class="strength-bar">
+                    <div class="strength-seg" id="s0"></div>
+                    <div class="strength-seg" id="s1"></div>
+                    <div class="strength-seg" id="s2"></div>
+                    <div class="strength-seg" id="s3"></div>
+                </div>
+                <div class="strength-label" id="strength-label"></div>
+            </div>
+
+            <span class="section-label">Academics</span>
+
+            <div class="field">
+                <label>GPA (weighted)</label>
+                <div class="gpa-row">
+                    <input type="range" min="1.0" max="5.0" step="0.05" value="3.8"
+                           name="gpa" id="gpa-slider"
+                           oninput="document.getElementById('gpa-val').textContent=parseFloat(this.value).toFixed(2)"/>
+                    <div class="gpa-num" id="gpa-val">3.80</div>
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label>ACT</label>
+                    <input type="number" name="act" placeholder="e.g. 32" min="1" max="36"/>
+                </div>
+                <div class="field">
+                    <label>SAT</label>
+                    <input type="number" name="sat" placeholder="e.g. 1450" min="400" max="1600"/>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Class rank</label>
+                <select name="rank">
+                    <option value="">Prefer not to say</option>
+                    <option>Top 1%</option>
+                    <option>Top 5%</option>
+                    <option>Top 10%</option>
+                    <option>Top 25%</option>
+                    <option>Top 50%</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Intended major</label>
+                <input type="text" name="major" placeholder="e.g. Computer Science"/>
+            </div>
+
+            <span class="section-label">Extracurriculars</span>
+
+            <div class="chips" id="ec-chips">
+                <span class="chip" onclick="toggleChip(this)">Varsity sport</span>
+                <span class="chip" onclick="toggleChip(this)">Club sport</span>
+                <span class="chip" onclick="toggleChip(this)">Student gov.</span>
+                <span class="chip" onclick="toggleChip(this)">NHS</span>
+                <span class="chip" onclick="toggleChip(this)">Debate</span>
+                <span class="chip" onclick="toggleChip(this)">Orchestra / Band</span>
+                <span class="chip" onclick="toggleChip(this)">Theater</span>
+                <span class="chip" onclick="toggleChip(this)">Research</span>
+                <span class="chip" onclick="toggleChip(this)">Internship</span>
+                <span class="chip" onclick="toggleChip(this)">Volunteering</span>
+                <span class="chip" onclick="toggleChip(this)">Model UN</span>
+                <span class="chip" onclick="toggleChip(this)">Science Olympiad</span>
+                <span class="chip" onclick="toggleChip(this)">DECA / FBLA</span>
+                <span class="chip" onclick="toggleChip(this)">Robotics</span>
+                <span class="chip" onclick="toggleChip(this)">Journalism</span>
+                <span class="chip" onclick="toggleChip(this)">Art / Design</span>
+                <span class="chip" onclick="toggleChip(this)">Part-time job</span>
+            </div>
+            <input type="hidden" name="ecs" id="ecs-hidden"/>
+
+            <span class="section-label">Preferences</span>
+
+            <div class="field">
+                <label>Preferred location</label>
+                <select name="location">
+                    <option value="">No preference</option>
+                    <option>Northeast</option>
+                    <option>Southeast</option>
+                    <option>Midwest</option>
+                    <option>Southwest</option>
+                    <option>West Coast</option>
+                </select>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label>School size</label>
+                    <select name="size">
+                        <option value="">Any</option>
+                        <option>Small (&lt;5k)</option>
+                        <option>Medium (5-15k)</option>
+                        <option>Large (15k+)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Budget / yr</label>
+                    <select name="budget">
+                        <option value="">Any</option>
+                        <option>Under $20k</option>
+                        <option>$20k-$40k</option>
+                        <option>$40k-$60k</option>
+                        <option>$60k+</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn" onclick="syncECs()">Create account →</button>
+
+        </form>
+    </div>
+</div>
+
+<script>
+    function toggleChip(el) { el.classList.toggle('on'); }
+
+    function syncECs() {
+        const selected = [...document.querySelectorAll('#ec-chips .chip.on')]
+            .map(c => c.textContent.trim()).join(',');
+        document.getElementById('ecs-hidden').value = selected;
+    }
+
+    function checkStrength(val) {
+        const segs = [0,1,2,3].map(i => document.getElementById('s'+i));
+        const label = document.getElementById('strength-label');
+        const colors = ['#e8533a','#f0b429','#3acea8','#3acea8'];
+        const labels = ['','Weak','Fair','Strong','Very strong'];
+        let score = 0;
+        if (val.length >= 8) score++;
+        if (/[A-Z]/.test(val)) score++;
+        if (/[0-9]/.test(val)) score++;
+        if (/[^A-Za-z0-9]/.test(val)) score++;
+        segs.forEach((s, i) => {
+            s.style.background = i < score ? colors[Math.min(score-1,3)] : 'var(--surface2)';
+        });
+        label.textContent = val.length ? labels[score] : '';
+        label.style.color = score <= 1 ? 'var(--error)' : score === 2 ? '#f0b429' : 'var(--success)';
+    }
+</script>
+
+</body>
+</html>

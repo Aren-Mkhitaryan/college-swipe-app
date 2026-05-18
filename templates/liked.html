@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollegeSwipe — Liked</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand-mark">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                <path d="M8 14S2 10.5 2 6a6 6 0 0112 0c0 4.5-6 8-6 8z" fill="white"/>
+            </svg>
+        </div>
+        <span class="navbar-title">CollegeSwipe</span>
+    </nav>
+
+    <div class="main-layout">
+        <div class="sidebar">
+            <span class="sidebar-label">Menu</span>
+            <a href="/" class="sidebar-link"><span class="sidebar-icon">🏠</span> Swipe</a>
+            <a href="/liked" class="sidebar-link active"><span class="sidebar-icon">♥</span> Liked</a>
+            <a href="/disliked" class="sidebar-link"><span class="sidebar-icon">✕</span> Skipped</a>
+
+            <span class="sidebar-label">You</span>
+            <a href="/profile" class="sidebar-link"><span class="sidebar-icon">👤</span> Profile</a>
+            <a href="/logout" class="sidebar-link"><span class="sidebar-icon">🔑</span> Log out</a>
+
+            <span class="sidebar-label">Customize</span>
+            <a href="/filters" class="sidebar-link"><span class="sidebar-icon">🎚</span> Filters</a>
+
+        </div>
+
+        <div class="content-area-list">
+            <h1 class="section-title">Liked Colleges</h1>
+
+            {% if liked_colleges %}
+            <div class="liked-grid">
+                {% for college in liked_colleges %}
+                <div class="liked-card">
+                    <div class="liked-card-top">
+                        <div class="logo-circle"></div>
+                        <div>
+                            <h2 class="college-name">{{ college.name }}</h2>
+                            <p class="college-location">{{ college.location }}</p>
+                        </div>
+                    </div>
+                    <ul class="info-list">
+                        <li>💰 ${{ college.tuition }} tuition</li>
+                        <li>📊 {{ college.acceptance_rate }}% acceptance rate</li>
+                        <li>📝 {{ college.avg_act_sat }}</li>
+                        <li>⭐ Avg GPA: {{ college.avg_gpa }}</li>
+                    </ul>
+                    <div class="liked-card-links">
+                        <a href="{{ college.website }}" target="_blank" class="btn-link">Visit Website</a>
+                        <a href="{{ college.application_url }}" target="_blank" class="btn-link">Apply Now</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+                <p class="empty-message">You haven't liked any colleges yet. Start swiping!</p>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>
